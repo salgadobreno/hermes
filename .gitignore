@@ -1,2 +1,7 @@
 .idea/*
 
+
+# Key material / key configuration (plaintext keys, never commit)
+chaves.csv
+avxkconfig.csv
+clientkconfig.csv

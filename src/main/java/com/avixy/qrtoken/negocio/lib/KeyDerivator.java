@@ -73,7 +73,7 @@ public class KeyDerivator {
      * @throws KeyNotConfigured KeyDerivator has not been set up with required params
      */
     public byte[] getHmacKey(String serialNumber) throws CryptoException, KeyNotConfigured {
-        if (kHmac1 == null | kHmac2 == null | baseDerivationKey == null) {
+        if (!isConfigured(kHmac1, kHmac2)) {
             throw new KeyNotConfigured();
         }
 
@@ -92,7 +92,7 @@ public class KeyDerivator {
      * @throws KeyNotConfigured KeyDerivator has not been set up with required params
      */
     public byte[] getAesKey(String serialNumber) throws CryptoException, KeyNotConfigured {
-        if (kHmac1 == null | kHmac2 == null | baseDerivationKey == null) {
+        if (!isConfigured(kAes1, kAes2)) {
             throw new KeyNotConfigured();
         }
 
@@ -100,6 +100,13 @@ public class KeyDerivator {
         byte[] aesKeySn2 = xorAndEncrypt(baseDerivationKey, kAes2, serialNumber);
 
         return ArrayUtils.addAll(aesKeySn1, aesKeySn2);
+    }
+
+    /** Derivation needs the base key and both 32-byte constants of the requested key type */
+    private boolean isConfigured(byte[] constant1, byte[] constant2) {
+        return baseDerivationKey != null
+                && constant1 != null && constant1.length == 32
+                && constant2 != null && constant2.length == 32;
     }
 
     private byte[] xorAndEncrypt(final byte[] data1, final byte[] data2, String serialNumber) throws CryptoException {

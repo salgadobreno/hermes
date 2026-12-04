@@ -59,4 +59,19 @@ public class KeyDerivatorTest {
     public void testAesKey() throws Exception {
         assertArrayEquals(key, keyDerivator.getAesKey(serialNumber));
     }
+    @Test(expected = KeyDerivator.KeyNotConfigured.class)
+    public void testAesKeyWithoutAesConstantsFailsClearly() throws Exception {
+        KeyDerivator derivator = new KeyDerivator();
+        derivator.setHmacConstants(kHmac1, kHmac2);
+        derivator.setKeyComponents(keyComponent1, keyComponent2, keyComponent3);
+        derivator.getAesKey(serialNumber);
+    }
+
+    @Test(expected = KeyDerivator.KeyNotConfigured.class)
+    public void testHmacKeyWithoutHmacConstantsFailsClearly() throws Exception {
+        KeyDerivator derivator = new KeyDerivator();
+        derivator.setAesConstants(kAes1, kAes2);
+        derivator.setKeyComponents(keyComponent1, keyComponent2, keyComponent3);
+        derivator.getHmacKey(serialNumber);
+    }
 }
